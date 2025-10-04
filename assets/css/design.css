@@ -1,0 +1,363 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #07141f;
+  color: #e1e8f0;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 2px solid #ccc;
+}
+
+header h1 {
+  font-size: 3rem;
+  letter-spacing: 10px;
+  color: #e1e8f0;
+  text-shadow: 2px 2px 2px #666;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 180px; /* controls horizontal spacing between nav items */
+  border-top: 2px solid #ccc;
+  margin-top: 10px;
+  padding: 15px 0;
+}
+
+nav ul li {
+  margin: 0; /* reset per-item margin; spacing controlled by gap above */
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #e1e8f0;
+  transition: 0.3s ease;
+  display: inline-block;
+  position: relative;
+}
+
+nav ul li a.active {
+  color: #6ec1a6;
+  /* active underline handled by pseudo-element */
+}
+
+/* active underline indicator */
+nav ul li a.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -8px; 
+  width: 100%;
+  height: 1px;
+  background: #31c6b2;
+  border-radius: 1px;
+}
+
+nav ul li a:hover {
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.home {
+  background: url('images/Add a heading.F.jpg') center center/cover no-repeat;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.home .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 24px;
+}
+
+.home h2 {
+  font-size: 3.2rem;
+  font-weight: 650;
+  margin-top: 50px;
+  margin-bottom: 18px;
+  position: relative;
+  display: inline-block;
+}
+
+.hero-divider {
+  width: 95%;
+  height: 1px;
+  background-color: #cfd8dc;
+  border: none;
+  margin: 5px 0 20px;
+}
+
+
+.home p {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  text-decoration: none;
+  font-weight: bold;
+  padding: 15px 40px;
+  border-radius: 8px;
+  color: #000000;
+  font-size: 1.5rem;
+  transition: 0.3s ease;
+}
+
+.signup {
+  margin-top: 10px;
+  background-color: #31c6b2;
+}
+
+.login {
+  background-color: #0f3c33;
+  margin-top: 10px;
+}
+.cta {
+  background-color: #31c6b2;
+  color: #07141f;
+  padding: 14px 36px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 6px 18px rgba(3,12,15,0.5);
+}
+.cta:hover { background-color: #28b19e; transform: translateY(-3px); }
+.signup:hover {
+  background-color: #28b19e;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(49, 198, 178, 0.4);
+}
+
+.login:hover {
+  background-color: #145548;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(15, 60, 51, 0.4);
+}
+.join-button:hover {
+  background-color: #28b19e;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(49, 198, 178, 0.28);
+}
+.join-button,
+.join-button:link,
+.join-button:visited {
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.join-button:focus,
+.join-button:active {
+  outline: none;
+  box-shadow: 0 8px 20px rgba(49, 198, 178, 0.28);
+}
+.join {
+  background-image: url('images/Add a heading (2).jpg');
+  background-position: right center; 
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.join-container {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  gap:250px; 
+}
+
+.join-left, .join-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+}
+
+.join-right { position: relative; }
+
+/* Styling for the 'NOT A MEMBER YET?' and 'CONTINUE THE GRIND!' headings */
+.join-left p, .join-right p {
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+/* Make the join buttons more prominent on the join page */
+.join-left .btn, .join-right .btn {
+  padding: 16px 48px;
+  font-size: 1.25rem;
+  border-radius: 10px;
+}
+
+.divider {
+  width: 2px;
+  height: 480px;
+  background-color: #fff;
+}
+
+/* Responsive: stack join columns on narrow screens and reduce divider height */
+@media (max-width: 880px) {
+  .join-container {
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 20px;
+  }
+
+  .divider {
+    width: 60%;
+    height: 2px;
+    background-color: rgba(255,255,255,0.9);
+    margin: 8px auto;
+  }
+}
+
+.about {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 50px;
+}
+
+.about .text h2 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.socials {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.socials img {
+  width: 40px;
+  height: 40px;
+  filter: brightness(90%);
+  transition: 0.3s ease;
+}
+
+.socials img:hover {
+  transform: scale(1.1);
+  filter: brightness(110%);
+}
+
+/*Yah AUTH MODAL STYLES */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #07141f;
+  padding: 30px 32px;
+  border-radius: 12px;
+  text-align: center;
+  color: #e1e8f0;
+  box-shadow: 0 8px 30px rgba(3, 12, 15, 0.6);
+  border: 1px solid rgba(49, 198, 178, 0.12);
+  width: 92%;
+  max-width: 420px;
+  animation: fadeIn 0.24s ease;
+}
+
+.modal-content h2 {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  color: #31c6b2; 
+  letter-spacing: 1px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.close:hover { color: #31c6b2; }
+
+.auth-form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  background: #0b1418;
+  color: #e1e8f0;
+  font-size: 1rem;
+}
+.auth-form input:focus { border: 1px solid #31c6b2; }
+
+.auth-form .btn {
+  margin-top: 12px;
+  width: 100%;
+  background: #31c6b2; 
+  color: #07141f;
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.auth-form .btn:hover { background: #28b19e; }
+
+.switch-text { margin-top: 12px; font-size: 0.95rem; }
+.switch-text a { color: #31c6b2; text-decoration: none; font-weight: 800; }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+.form-error {
+  color: #ff6b6b;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
